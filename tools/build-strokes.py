@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UNIHAN = ROOT.parent / 'k12-chinese-poetry' / 'data' / 'unihan' / 'Unihan.zip'
+UNIHAN = ROOT.parent / 'chinese-language-k12' / 'data' / 'unihan' / 'Unihan.zip'
 SRC = 'Unihan_IRGSources.txt'
 
 
