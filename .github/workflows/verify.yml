@@ -34,6 +34,7 @@ jobs:
           python3 tools/build.py --selftest
           python3 tools/gen-index.py --selftest
           python3 tools/build-site.py --selftest
+          python3 tools/stories.py --selftest
           python3 tools/gen-glyphs.py --selftest
           node tools/check-legal.mjs --selftest
 
@@ -41,9 +42,11 @@ jobs:
         run: |
           python3 tools/validate.py
           python3 tools/build.py
+          python3 tools/stories.py --check
 
       - name: 派生产物重算与审计
         run: |
+          python3 tools/stories.py
           python3 tools/gen-index.py
           python3 tools/build-site.py
           node tools/check-legal.mjs

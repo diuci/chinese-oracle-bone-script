@@ -5,10 +5,13 @@
   "description": "甲骨文开源内容库 · 浏览站点（VitePress）",
   "type": "module",
   "scripts": {
-    "prebuild": "python tools/build.py && python tools/gen-index.py && python tools/build-site.py",
+    "prebuild": "python tools/build.py && python tools/stories.py && python tools/gen-index.py && python tools/build-site.py",
     "dev": "npm run prebuild && vitepress dev site",
     "build": "vitepress build site",
-    "preview": "vitepress preview site"
+    "preview": "vitepress preview site",
+    "stories:build": "python tools/stories.py",
+    "stories:check": "python tools/stories.py --check",
+    "stories:test": "python tools/stories.py --selftest"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"
