@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""阶段 5 · 字源故事 100 篇（自产 CC BY 4.0）。
+"""阶段 5 · 字源故事 150 篇（自产 CC BY 4.0）。
 
-每篇从内容仓已有甲骨字目中选 100 字，讲清「甲骨构形 → 金文小篆隶楷 → 本义 → 引申 →
+每篇从内容仓已有甲骨字目中选 150 字，讲清「甲骨构形 → 金文小篆隶楷 → 本义 → 引申 →
 成语诗句」，并保留与画甲骨字条的互链字段。产物：stories/<id>.md + data/stories.json
 + data/stories-checksums.json。
 """
@@ -11,6 +11,9 @@ import json
 import shutil
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from stories_extra import S2
 
 ROOT = Path(__file__).resolve().parent.parent
 CHARS = ROOT / 'data' / 'characters.json'
@@ -129,6 +132,9 @@ S = [
 ]
 
 
+S = S + S2
+
+
 def load_chars():
     data = json.loads(CHARS.read_text(encoding='utf-8'))
     return {c['char']: c for c in data['chars']}
@@ -136,9 +142,9 @@ def load_chars():
 
 def load_items():
     cmap = load_chars()
-    if len(S) != 100:
-        die('需正好 100 篇，当前 %d' % len(S))
-    if len({x[0] for x in S}) != 100:
+    if len(S) != 150:
+        die('需正好 150 篇，当前 %d' % len(S))
+    if len({x[0] for x in S}) != 150:
         die('字目重复')
     items = []
     for i, (ch, py, glyph, evo, origin, ext, idioms, poem, story) in enumerate(S, 1):
@@ -212,15 +218,15 @@ def check():
         for p in probs[:12]:
             print('[stories] CHECK FAIL: ' + p)
         die('字源故事校验失败 %d 处' % len(probs))
-    print('[stories] --check 通过：100 篇，构形/演变/本义/引申/成语/诗句/故事齐备，产物一致')
+    print('[stories] --check 通过：150 篇，构形/演变/本义/引申/成语/诗句/故事齐备，产物一致')
 
 
 def selftest():
-    ok = [len(S) == 100, len({x[0] for x in S}) == 100,
+    ok = [len(S) == 150, len({x[0] for x in S}) == 150,
           all(len(x) == 9 and all(str(v).strip() for v in x) and len(x[8]) >= 30 for x in S)]
     if not all(ok):
         die('selftest 失败: %r' % ok)
-    print('[stories] selftest 通过：100 篇配额、唯一性及七类字段非空都试到了')
+    print('[stories] selftest 通过：150 篇配额、唯一性及七类字段非空都试到了')
     return 0
 
 
