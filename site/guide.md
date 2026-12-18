@@ -18,13 +18,13 @@
 
 - **分站**（[jiagu.diuci.com](https://jiagu.diuci.com)）读 `data/characters.json` 与甲骨形图，渲染《甲骨猜字》游戏，不直接读 md。
 - 本浏览站直接渲染 `characters/**/*.md`（VitePress）。
-- 甲骨形图由 `tools/gen-glyphs.py` 从笔画定义渲染（忠实复现通行甲骨形），M2 起部分换回原骨片扫描图。
+- 甲骨形图由 `tools/gen-glyphs.py` 从笔画定义渲染示意图；256 字配 KLOBIP/OBIMD 拓片（CC BY 4.0），4 字配 Wikimedia Commons 参考图，1 字仅笔画渲染。
 
 ## 质量门槛
 
-收录判据见 [quality](/sources)（十条）。任何一条不满足，`tools/validate.py` 构建失败。
+收录判据见内容仓 `docs/quality.md`（十条）。任何一条不满足，`tools/validate.py` 构建失败。
 宁缺毋滥——空目录比低质字条更诚实。
 
 ## 变更流程
 
-改内容后重算派生产物，全绿再提交。见 [change-process](/sources)。
+改内容后重算派生产物，全绿再提交。流程见内容仓 `docs/change-process.md`。

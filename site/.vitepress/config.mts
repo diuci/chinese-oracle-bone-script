@@ -9,7 +9,7 @@ export default defineConfig({
   lang: 'zh-CN',
   title: '甲骨文开源库',
   titleTemplate: ':title | 甲骨文开源库',
-  description: '收录最完整、字形可核验的开源甲骨文内容库。商代公版卜辞，字源解说 CC BY 4.0，按字类/难度/今字分门别类。',
+  description: '字形可核验的开源甲骨文内容库：261 字 + 150 篇字源故事。商代公版卜辞，自撰释义 CC BY 4.0，逐字标注拓片与参考图来源。',
 
   themeConfig: {
     nav: [
@@ -44,7 +44,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: '甲骨卜辞原文属公有领域（商代）；我方原创释义、字源解说与选字编排 © 丢词大作战，采用 CC BY 4.0。',
+      message: '甲骨卜辞原文属公有领域（商代）；自撰释义、字源解说、选字编排与 150 篇故事采用 CC BY 4.0；第三方拓片与参考图逐字标注来源。',
       copyright: '内容来源与授权说明见「数据来源」。',
     },
 
