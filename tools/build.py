@@ -170,7 +170,11 @@ def build(chars_dir, out_dir, tools_dir=None):
         if p.name == '索引.md':
             continue
         rel = p.relative_to(chars_dir).as_posix()
-        sums[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
+        # 文本按 LF 归一后取哈希：Windows 工作区 CRLF 与 Linux CI 检出的 LF 必须一致
+        raw = p.read_bytes()
+        if not raw.startswith(b'\x89PNG') and b'\x00' not in raw:
+            raw = raw.replace(b'\r\n', b'\n')
+        sums[rel] = hashlib.sha256(raw).hexdigest()
     for p in sorted(chars_dir.rglob('*.png')):
         rel = p.relative_to(chars_dir).as_posix()
         sums[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
