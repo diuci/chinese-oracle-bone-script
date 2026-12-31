@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stories_extra import S2
+from stories_more import S3
 
 ROOT = Path(__file__).resolve().parent.parent
 CHARS = ROOT / 'data' / 'characters.json'
@@ -132,7 +133,8 @@ S = [
 ]
 
 
-S = S + S2
+S = S + S2 + S3
+EXPECTED = 150 + len(S3)
 
 
 def load_chars():
@@ -142,9 +144,9 @@ def load_chars():
 
 def load_items():
     cmap = load_chars()
-    if len(S) != 150:
-        die('需正好 150 篇，当前 %d' % len(S))
-    if len({x[0] for x in S}) != 150:
+    if len(S) != EXPECTED:
+        die('需正好 %d 篇，当前 %d' % (EXPECTED, len(S)))
+    if len({x[0] for x in S}) != EXPECTED:
         die('字目重复')
     items = []
     for i, (ch, py, glyph, evo, origin, ext, idioms, poem, story) in enumerate(S, 1):
@@ -218,15 +220,15 @@ def check():
         for p in probs[:12]:
             print('[stories] CHECK FAIL: ' + p)
         die('字源故事校验失败 %d 处' % len(probs))
-    print('[stories] --check 通过：150 篇，构形/演变/本义/引申/成语/诗句/故事齐备，产物一致')
+    print('[stories] --check 通过：%d 篇，构形/演变/本义/引申/成语/诗句/故事齐备，产物一致' % len(items))
 
 
 def selftest():
-    ok = [len(S) == 150, len({x[0] for x in S}) == 150,
+    ok = [len(S) == EXPECTED, len({x[0] for x in S}) == EXPECTED,
           all(len(x) == 9 and all(str(v).strip() for v in x) and len(x[8]) >= 30 for x in S)]
     if not all(ok):
         die('selftest 失败: %r' % ok)
-    print('[stories] selftest 通过：150 篇配额、唯一性及七类字段非空都试到了')
+    print('[stories] selftest 通过：%d 篇配额、唯一性及七类字段非空都试到了' % EXPECTED)
     return 0
 
 
